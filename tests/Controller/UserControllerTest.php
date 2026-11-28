@@ -241,11 +241,10 @@ final class UserControllerTest extends WebTestCase
         $this->manager->persist($fixture);
         $this->manager->flush();
 
-        $this->client->followRedirects(false);
         $this->client->request('POST', \sprintf('%s%s', $this->path, $fixture->id), ['_token' => 'invalid']);
 
-        // An invalid token is an authentication failure: the firewall sends the user to the login page.
-        self::assertResponseRedirects('/login');
+        // Since Symfony 8.2 an invalid #[IsCsrfTokenValid] token is a forbidden request, not an authentication failure.
+        self::assertResponseStatusCodeSame(403);
         self::assertNotNull($this->userRepository->findOneBy(['identifier' => 'csrf-victim']));
     }
 
