@@ -2,3 +2,8 @@
 _security:
     resource: security.route_loader
     type: service
+
+# The firewall handles this route before any controller runs.
+app_logout:
+    path: /logout
+    methods: [POST]

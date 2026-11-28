@@ -49,9 +49,15 @@
                             <hr class="dropdown-divider">
                         </li>
                         <li>
-                            <a class="dropdown-item" href="{{ logout_path() }}" title="Logout">
-                                <i class="bi-box-arrow-up-right"></i> Logout
-                            </a>
+                            {% set logout = logout_form() %}
+                            <form method="post" action="{{ logout.action }}">
+                                {% for name, value in logout.fields %}
+                                    <input type="hidden" name="{{ name }}" value="{{ value }}">
+                                {% endfor %}
+                                <button type="submit" class="dropdown-item" title="Logout">
+                                    <i class="bi-box-arrow-up-right"></i> Logout
+                                </button>
+                            </form>
                         </li>
                     </ul>
                 </div>
