@@ -6,6 +6,7 @@ namespace App\Tests\Controller\System;
 
 use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 
 class LogviewControllerTest extends WebTestCase
@@ -15,6 +16,9 @@ class LogviewControllerTest extends WebTestCase
     protected function setUp(): void
     {
         $this->logFile = \dirname(__DIR__, 3).'/var/log/deploy.log';
+
+        // On a fresh checkout (CI), nothing may have created var/log yet.
+        new Filesystem()->mkdir(\dirname($this->logFile));
     }
 
     protected function tearDown(): void
