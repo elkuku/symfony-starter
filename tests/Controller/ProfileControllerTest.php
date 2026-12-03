@@ -80,4 +80,38 @@ class ProfileControllerTest extends WebTestCase
         self::assertNotNull($user);
         self::assertSame('test_username', $user->getParam('user_name'));
     }
+
+    public function testProfileFormSavesEmptyNameAsStringAndKeepsOtherParams(): void
+    {
+        $client = static::createClient();
+        $client->followRedirects();
+
+        /** @var UserRepository $userRepository */
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $user = $userRepository->findOneBy(['identifier' => 'user']);
+        self::assertNotNull($user);
+        $user->setParams(['user_name' => 'old_name', 'other' => 'kept']);
+        $em->flush();
+
+        $client->loginUser($user);
+        $crawler = $client->request(Request::METHOD_GET, '/profile');
+
+        $csrfToken = $crawler->filter('input[name="user_params[_token]"]')->attr('value');
+
+        $client->request(Request::METHOD_POST, '/profile', [
+            'user_params' => [
+                'user_name' => '',
+                '_token' => $csrfToken,
+            ],
+        ]);
+
+        self::assertResponseIsSuccessful();
+
+        $em->clear();
+        $user = $userRepository->findOneBy(['identifier' => 'user']);
+        self::assertNotNull($user);
+        self::assertSame(['user_name' => '', 'other' => 'kept'], $user->getParams());
+    }
 }

@@ -13,6 +13,7 @@ use League\OAuth2\Client\Provider\GoogleUser;
 use League\OAuth2\Client\Token\AccessToken;
 use Omines\OAuth2\Client\Provider\GitlabResourceOwner;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
@@ -166,6 +167,26 @@ class SocialUserResolverTest extends TestCase
 
         $this->expectException(AuthenticationException::class);
         $this->resolver->fromGoogle($this->googleUser('g-5', null));
+    }
+
+    #[DataProvider('invalidGoogleIds')]
+    public function testGoogleWithoutValidIdIsRejected(mixed $id): void
+    {
+        $this->userRepository->expects(self::never())->method('findOneBy');
+        $this->entityManager->expects(self::never())->method('persist');
+
+        $this->expectException(AuthenticationException::class);
+        $this->resolver->fromGoogle(new GoogleUser(['sub' => $id, 'email' => 'test@gmail.com']));
+    }
+
+    /**
+     * @return iterable<string, array{mixed}>
+     */
+    public static function invalidGoogleIds(): iterable
+    {
+        yield 'null' => [null];
+        yield 'empty string' => [''];
+        yield 'integer' => [123];
     }
 
     private function gitHubOwner(int $id, string $login): GithubResourceOwner

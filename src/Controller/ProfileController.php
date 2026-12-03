@@ -23,7 +23,10 @@ final class ProfileController extends BaseController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setParams($form->getData());
+            $userName = $form->get('user_name')->getData();
+            $params = $user->getParams();
+            $params['user_name'] = \is_string($userName) ? $userName : '';
+            $user->setParams($params);
 
             $entityManager->flush();
 
