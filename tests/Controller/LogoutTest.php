@@ -44,6 +44,8 @@ class LogoutTest extends WebTestCase
 
         self::assertSame('POST', $form->getMethod());
         self::assertArrayHasKey('_csrf_token', $form->getValues());
+        // Loads the double-submit script: once a form used double-submit, the session requires it for logout too.
+        self::assertSelectorExists('form[action="/logout"] input[name="_csrf_token"][data-controller="csrf-protection"]');
 
         // Simulate a submission from our own site.
         $client->submit($form, serverParameters: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);

@@ -30,7 +30,7 @@ security:
                 - App\Security\GitLabAuthenticator
 
             logout:
-                # POST only (see config/routes/security.yaml), sent by Twig's logout_form() with its CSRF token.
+                # POST only (see config/routes/security.yaml), sent by Twig's logout_button() with its CSRF token.
                 path: app_logout
                 enable_csrf: true
 
