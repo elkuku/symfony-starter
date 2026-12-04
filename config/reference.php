@@ -1835,29 +1835,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         collect_components?: bool|Param, // Collect components instances // Default: true
  *     },
  * }
- * @psalm-type DoctrineDiagramConfig = array{
- *     er?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/er"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         connection?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     class?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/class"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         em?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     convert?: array{
- *         format?: "puml"|"png"|"svg"|Param, // Default: "svg"
- *         converter?: "auto"|"jar"|"server"|Param, // Default: "auto"
- *         jar?: scalar|Param|null, // Default: null
- *         server?: scalar|Param|null, // Default: "http://www.plantuml.com/plantuml"
- *     },
+ * @psalm-type KukuDoctrineMermaidConfig = array{
+ *     entity_manager?: scalar|Param|null, // The entity manager to read. Null is the default one. // Default: null
+ *     exclude?: list<scalar|Param|null>,
+ *     title?: scalar|Param|null, // A title above the diagram. // Default: null
+ *     direction?: null|"TB"|"BT"|"LR"|"RL"|Param, // The layout direction. Null lets Mermaid choose (top to bottom). // Default: null
+ *     theme?: null|"default"|"neutral"|"dark"|"forest"|"base"|Param, // The Mermaid theme. Null lets GitHub follow the reader's light or dark mode. // Default: null
+ *     output?: scalar|Param|null, // Where "doctrine:mermaid" writes the diagram. A .md file gets it between its marker comments; null prints it. // Default: null
  * }
  * @psalm-type KukuSfSystemToolsConfig = array{
  *     expose_sf_version?: bool|Param, // Default: false
@@ -1935,7 +1919,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         stimulus?: StimulusConfig,
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
+ *         kuku_doctrine_mermaid?: KukuDoctrineMermaidConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
  *     },
  *     "when@prod"?: array{
@@ -2001,7 +1985,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         stimulus?: StimulusConfig,
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias

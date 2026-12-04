@@ -59,9 +59,25 @@ composer check
 
 ## Database
 
-![Database Diagram](assets/docs/database.svg)
+<!-- doctrine-mermaid:start -->
+```mermaid
+---
+title: "Database"
+---
+erDiagram
+    user["User (user)"] {
+        integer id PK "generated"
+        string identifier UK
+        string(50) role "enum UserRole"
+        json params "nullable"
+        string(100) google_id "nullable"
+        integer git_hub_id "nullable"
+        integer git_lab_id "nullable"
+    }
+```
+<!-- doctrine-mermaid:end -->
 
-You can create this with 
+After you change an entity, update the diagram with
 
 ```shell
 composer db-diagram

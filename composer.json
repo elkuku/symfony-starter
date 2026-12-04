@@ -55,7 +55,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.0",
-        "jawira/doctrine-diagram-bundle": "^2.0",
+        "elkuku/doctrine-mermaid-bundle": "^1.0",
         "php-cs-fixer/shim": "^3.88",
         "phpstan/phpdoc-parser": "^2",
         "phpstan/phpstan": "^2",
@@ -120,7 +120,7 @@
             "composer recipes"
             ],
         "db-diagram": [
-            "symfony console doctrine:diagram:er --exclude=doctrine_migration_versions"
+            "symfony console doctrine:mermaid"
         ],
         "screenshot": [
             "npm install --silent --no-save --no-package-lock --prefix var/screenshot playwright-core@1.55.0",
