@@ -151,14 +151,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/ux-twig-component" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/staabm/side-effects-detector" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/polyfill-php84" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/db-draw" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/doctrine-diagram-bundle" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/doctrine-diagram-contracts" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/entity-draw" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/plantuml-client" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/plantuml-encoding" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/plantuml-to-image" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/jawira/the-lost-functions" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/php-cs-fixer/shim" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/polyfill-php85" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/elkuku/kuku-sf-system-tools-bundle" />
