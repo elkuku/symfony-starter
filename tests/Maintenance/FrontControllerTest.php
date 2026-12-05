@@ -4,53 +4,50 @@ declare(strict_types=1);
 
 namespace App\Tests\Maintenance;
 
-use App\Maintenance\MaintenanceMode;
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 
 /**
- * Runs the real front controller and deploy script, because the maintenance check happens before Symfony boots.
+ * Checks that public/index.php requires bin/maintenance.php (from elkuku/symfony-utils),
+ * which runs before Symfony boots, so it needs the real front controller.
  */
-class FrontControllerTest extends KernelTestCase
+class FrontControllerTest extends TestCase
 {
-    private MaintenanceMode $maintenanceMode;
-
-    private string $projectDir;
-
-    protected function setUp(): void
-    {
-        $kernel = self::bootKernel();
-
-        /** @var MaintenanceMode $maintenanceMode */
-        $maintenanceMode = static::getContainer()->get(MaintenanceMode::class);
-        $this->maintenanceMode = $maintenanceMode;
-        $this->projectDir = $kernel->getProjectDir();
-    }
+    private const string PROJECT_DIR = __DIR__.'/../..';
 
     protected function tearDown(): void
     {
-        $this->maintenanceMode->disable();
-
-        parent::tearDown();
+        new Process(['bin/maintenance', 'off'], self::PROJECT_DIR)->mustRun();
     }
 
     public function testFrontControllerServesMaintenancePage(): void
     {
-        $this->maintenanceMode->enable();
+        new Process(['bin/maintenance', 'on'], self::PROJECT_DIR)->mustRun();
 
-        $php = new PhpExecutableFinder()->find();
-        self::assertIsString($php);
-        $process = new Process([$php, 'public/index.php'], $this->projectDir);
-        $process->mustRun();
+        $output = $this->runFrontController('203.0.113.7');
 
-        self::assertStringContainsString('<h1>Down for maintenance</h1>', $process->getOutput());
+        self::assertStringContainsString('<h1>Down for maintenance</h1>', $output);
     }
 
-    public function testDeployPreHookTurnsMaintenanceModeOn(): void
+    public function testFrontControllerLetsAllowedIpsThrough(): void
     {
-        new Process(['bin/deploy.pre'], $this->projectDir)->mustRun();
+        new Process(['bin/maintenance', 'on', '203.0.113.0/24'], self::PROJECT_DIR)->mustRun();
 
-        self::assertTrue($this->maintenanceMode->isEnabled());
+        $output = $this->runFrontController('203.0.113.7');
+
+        self::assertStringNotContainsString('<h1>Down for maintenance</h1>', $output);
+    }
+
+    private function runFrontController(string $clientIp): string
+    {
+        $php = new PhpExecutableFinder()->find();
+        self::assertIsString($php);
+
+        // Only the maintenance check: without it, the script just returns the kernel closure.
+        $process = new Process([$php, 'public/index.php'], self::PROJECT_DIR, ['REMOTE_ADDR' => $clientIp]);
+        $process->mustRun();
+
+        return $process->getOutput();
     }
 }

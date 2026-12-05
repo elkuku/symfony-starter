@@ -37,7 +37,10 @@ composer check       # Check outdated assets, PHP deps, and recipes
 composer db-diagram  # Update the Mermaid DB diagram in readme.md (elkuku/doctrine-mermaid-bundle)
 composer screenshot  # Retake assets/docs/screenshot.png (bin/screenshot.mjs, needs Node.js + Chrome)
 symfony console user-admin  # Interactive user management CLI
+bin/maintenance on [IP|CIDR ...]|off|status  # Maintenance page (503), optional IP allowlist
 ```
+
+`bin/deploy`, `bin/maintenance`, `bin/maintenance.php` and the other recipe scripts in `bin/` come from `elkuku/symfony-utils`; change them there, not here. `public/index.php` requires `bin/maintenance.php` before the autoloader; `templates/maintenance.html` is the static page it serves (no external assets).
 
 ## Architecture
 
