@@ -1,0 +1,26 @@
+#!/bin/bash
+#
+# bin/deploy hook, runs after the migrations: turns maintenance mode off, but only if the
+# application boots. If it doesn't, the deploy fails and maintenance mode stays on.
+# After fixing the problem, run bin/deploy again, or this script alone.
+#
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && cd .. && pwd)"
+cd "$DIR" || exit 1
+
+# bin/deploy sets PHP_BIN. When this script runs alone, read it from bin/deploy.env.
+if [ -z "$PHP_BIN" ] && [ -f bin/deploy.env ]; then
+  # shellcheck source=/dev/null
+  . bin/deploy.env
+fi
+
+PHP_BIN="${PHP_BIN:-php}"
+
+if ! APP_ENV=prod APP_DEBUG=0 "$PHP_BIN" bin/console about > /dev/null; then
+  echo "❌ ERROR: The application doesn't boot. Maintenance mode stays on."
+  exit 1
+fi
+
+rm -f var/maintenance.lock || exit 1
+
+echo "Maintenance mode is off."

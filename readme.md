@@ -35,6 +35,10 @@ Create and administer user accounts.
 ```shell
 symfony console user-admin
 ```
+Turn maintenance mode on or off, or show its status. While it is on, `public/index.php` answers every request with the static page `templates/maintenance.html` and status 503, also for admins.
+```shell
+symfony console app:maintenance on|off|status
+```
 Start and stop the environment.
 ```shell
 bin/start
@@ -43,6 +47,14 @@ bin/start
 bin/stop
 ```
 
+
+## Deploy
+Update the code on the server, then run `bin/deploy` in the project folder. It runs two hooks of this project:
+
+- `bin/deploy.pre` turns maintenance mode on before `composer install`. It doesn't need PHP, so it works even when `vendor/` is broken.
+- `bin/deploy.post` turns maintenance mode off after the migrations, but only if `bin/console about` succeeds.
+
+If a step fails, the deploy stops and the site stays in maintenance mode. Fix the problem and run `bin/deploy` again.
 
 ## Testing
 
