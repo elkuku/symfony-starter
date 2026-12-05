@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/elkuku/symfony-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/elkuku/symfony-starter/actions/workflows/ci.yml)
 
+Project page: [elkuku.github.io/symfony-starter](https://elkuku.github.io/symfony-starter/), with the [code coverage report](https://elkuku.github.io/symfony-starter/coverage/) of the latest `master`.
+It is published by the GitHub Pages workflow after CI passes on `master`.
+
 ![Screenshot](assets/docs/screenshot.png)
 
 ## What's this??
