@@ -69,7 +69,7 @@ Asset Mapper (no Webpack), Bootstrap, Stimulus, Twig Components, UX Icons.
 PostgreSQL via Docker Compose. Doctrine ORM with migrations. Fixtures in `src/DataFixtures/` create one regular user and one admin.
 
 ### Custom Bundle
-`KuKuSFSystemToolsBundle` — provides system utility endpoints (about, log viewer).
+`ElkukuSymfonyUtilsBundle` (elkuku/symfony-utils) — provides `/system/info/`, the About and deploy log pages, `git_commit()` for templates and a Git panel in the profiler; configured in `config/packages/elkuku_symfony_utils.yaml`.
 
 ## Environment Variables
 OAuth credentials go in `.env.local` (gitignored):

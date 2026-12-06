@@ -1843,7 +1843,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     theme?: null|"default"|"neutral"|"dark"|"forest"|"base"|Param, // The Mermaid theme. Null lets GitHub follow the reader's light or dark mode. // Default: null
  *     output?: scalar|Param|null, // Where "doctrine:mermaid" writes the diagram. A .md file gets it between its marker comments; null prints it. // Default: null
  * }
- * @psalm-type KukuSfSystemToolsConfig = array{
+ * @psalm-type ElkukuSymfonyUtilsConfig = array{
  *     expose_sf_version?: bool|Param, // Default: false
  *     expose_php_version?: bool|Param, // Default: false
  *     expose_db_version?: bool|Param, // Adds db_platform and db_version to /system/info/. Needs Doctrine DBAL. // Default: false
@@ -1885,7 +1885,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     stimulus?: StimulusConfig,
  *     ux_icons?: UxIconsConfig,
  *     twig_component?: TwigComponentConfig,
- *     kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *     elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1920,7 +1920,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
  *         kuku_doctrine_mermaid?: KukuDoctrineMermaidConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1952,7 +1952,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         stimulus?: StimulusConfig,
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1985,7 +1985,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         stimulus?: StimulusConfig,
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

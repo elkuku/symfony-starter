@@ -17,5 +17,5 @@ return [
     Symfony\UX\Icons\UXIconsBundle::class => ['all' => true],
     Symfony\UX\TwigComponent\TwigComponentBundle::class => ['all' => true],
     KuKu\DoctrineMermaidBundle\KuKuDoctrineMermaidBundle::class => ['dev' => true],
-    KuKu\SFSystemToolsBundle\KuKuSFSystemToolsBundle::class => ['all' => true],
+    Elkuku\SymfonyUtils\ElkukuSymfonyUtilsBundle::class => ['all' => true],
 ];
