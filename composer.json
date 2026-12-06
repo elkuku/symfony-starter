@@ -13,7 +13,7 @@
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3",
         "elkuku/kuku-sf-system-tools-bundle": "^1.4",
-        "elkuku/symfony-utils": "^0.8",
+        "elkuku/symfony-utils": "^0.9",
         "google/apiclient": "^2.15",
         "knpuniversity/oauth2-client-bundle": "^v2.17.0",
         "league/oauth2-github": "^3.1",

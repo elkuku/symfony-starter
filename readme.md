@@ -58,7 +58,7 @@ Update the code on the server, then run `bin/deploy` in the project folder. It t
 
 If a step fails, the deploy stops and the site stays in maintenance mode. Fix the problem and run `bin/deploy` again.
 
-`bin/deploy`, `bin/maintenance` and `bin/maintenance.php` come from [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils); don't edit them here.
+`bin/deploy`, `bin/maintenance` and `bin/maintenance.php` come from [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils); don't edit them here. `bin/deploy`, `bin/install`, `bin/start` and `bin/stop` run the scripts of that package from `vendor/`, so `composer update elkuku/symfony-utils` updates them (a new deploy script takes effect one deploy later). Only when a release changes the stubs or the maintenance scripts, get them with `composer recipes:install elkuku/symfony-utils --force --reset`.
 
 ## Testing
 
