@@ -40,10 +40,30 @@
                          data-locale="{{ app.request.locale }}">
                     </div>
                     <script>
-                        // Google renders its button once, so pick its dark variant up front.
-                        if ('dark' === document.documentElement.getAttribute('data-bs-theme')) {
-                            document.querySelector('.g_id_signin').dataset.theme = 'filled_black';
-                        }
+                        // Google draws its button once, in one theme. Pick the theme that matches the page,
+                        // and draw the button again when the page theme changes.
+                        (() => {
+                            const button = document.querySelector('.g_id_signin');
+                            const root = document.documentElement;
+                            const buttonTheme = () => 'dark' === root.getAttribute('data-bs-theme') ? 'filled_black' : 'outline';
+
+                            button.dataset.theme = buttonTheme();
+
+                            new MutationObserver(() => {
+                                const theme = buttonTheme();
+                                if (theme === button.dataset.theme) {
+                                    return;
+                                }
+                                button.dataset.theme = theme;
+                                // Not loaded yet: Google reads the new data-theme when it draws the button.
+                                if (!window.google?.accounts?.id) {
+                                    return;
+                                }
+                                const {type, size, text, shape, logo_alignment, width, locale} = button.dataset;
+                                button.replaceChildren();
+                                google.accounts.id.renderButton(button, {type, size, theme, text, shape, logo_alignment, width, locale});
+                            }).observe(root, {attributes: true, attributeFilter: ['data-bs-theme']});
+                        })();
                     </script>
 
                     {# Google, GitHub and GitLab via the OAuth redirect flow. #}
