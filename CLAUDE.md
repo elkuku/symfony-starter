@@ -42,6 +42,11 @@ bin/maintenance on [IP|CIDR ...]|off|status  # Maintenance page (503), optional 
 
 `bin/deploy`, `bin/maintenance`, `bin/maintenance.php` and the other recipe scripts in `bin/` come from `elkuku/symfony-utils`; change them there, not here. `public/index.php` requires `bin/maintenance.php` before the autoloader; `templates/maintenance.html` is the static page it serves (no external assets).
 
+## Known Pitfalls
+
+- PHPStan: fix the reported error. Never add entries to the baseline or `@phpstan-ignore` comments to make it pass.
+- Migrations: after `doctrine:migrations:diff`, remove the "Auto-generated Migration" docblock, fill in `getDescription()`, and check that the migration contains only the schema changes of the current task.
+
 ## Architecture
 
 ### Entities & Enums
