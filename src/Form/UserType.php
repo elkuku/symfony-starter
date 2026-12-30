@@ -22,7 +22,7 @@ class UserType extends AbstractType
                 'choice_label' => fn (UserRole $role) => $role->label(),
                 // Disabled fields ignore submitted data, so the role cannot be changed at all.
                 'disabled' => $options['lock_role'],
-                'help' => $options['lock_role'] ? 'You cannot change your own role.' : null,
+                'help' => true === $options['lock_role'] ? 'You cannot change your own role.' : null,
             ])
         ;
     }
